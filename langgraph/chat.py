@@ -1,15 +1,21 @@
+from dotenv import load_dotenv
+load_dotenv()
+
 from typing_extensions import TypedDict
 from typing import Annotated
 from langgraph.graph.message import add_messages
 from langgraph.graph import StateGraph, START , END
+from langchain.chat_models import init_chat_model
+
+llm = init_chat_model("google_genai:gemini-3.1-flash-lite")
 
 class State(TypedDict):
     messages: Annotated[list, add_messages ]
 
 def chatbot(state: State):
-    print(f"\n\chatbot state:-> {state}" )
+    response = llm.invoke(state.get("messages"))
     return {
-        "messages": ["Hii, This is a message from chatbot node"]
+        "messages": [response]
     }
 
 
